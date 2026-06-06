@@ -149,7 +149,7 @@ st.markdown(
 )
 st.markdown(
     '<p style="color:#58a6ff;font-size:13px;margin-bottom:32px;">'
-    '✅ Sessions 1–6 complete and running below'
+    '✅ Sessions 1–8 complete and running below'
     '</p>',
     unsafe_allow_html=True,
 )
@@ -160,8 +160,8 @@ st.markdown(
 
 prog_html = '<div style="display:flex;gap:4px;margin-bottom:32px;">'
 for i in range(1, 13):
-    if i <= 6:
-        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149"][i-1]
+    if i <= 8:
+        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7"][i-1]
         prog_html += f'<div style="flex:1;height:6px;background:{color};border-radius:3px;" title="Session {i}"></div>'
     else:
         prog_html += f'<div style="flex:1;height:6px;background:#21262d;border-radius:3px;" title="Session {i}"></div>'
@@ -268,6 +268,38 @@ SESSIONS = [
             "Red-team verification matrix",
         ],
     },
+    {
+        "num": "Session 7 of 12",
+        "title": "Multi-Agent Topologies",
+        "subtitle": "Reshape the monolith into compiled subgraphs coordinated by a master graph. Triage owns the front door; tech support owns the ReAct loop.",
+        "page": "pages/07_Session_7_Topologies.py",
+        "color": "#58a6ff",
+        "status": "complete",
+        "concepts": ["topology", "compiled subgraph", "master graph", "SharedState", "operator.add", "triage", "tech_support", "silent overwrite"],
+        "built": [
+            "Topology primer with monolith, hierarchy, supervisor, and swarm diagrams",
+            "Triage subgraph and tech-support subgraph walkthrough",
+            "Master graph routing simulator",
+            "SharedState and reducer contract",
+            "Silent-overwrite bug demonstration",
+        ],
+    },
+    {
+        "num": "Session 8 of 12",
+        "title": "The Supervisor Orchestrator",
+        "subtitle": "Replace static subgraph handoffs with a Supervisor hub that routes every worker using structured outputs, delegation limits, and FINISH control.",
+        "page": "pages/08_Session_8_Supervisor.py",
+        "color": "#a371f7",
+        "status": "complete",
+        "concepts": ["SupervisorDecision", "Pydantic", "next_worker", "delegation_count", "hub-and-spoke", "FINISH", "structured output"],
+        "built": [
+            "Supervisor primer and hub-and-spoke diagrams",
+            "Deterministic vs semantic routing lab",
+            "Delegation trace simulator",
+            "Pydantic structured output walkthrough",
+            "MAX_DELEGATIONS and FINISH condition exercises",
+        ],
+    },
 ]
 
 for row_start in range(0, len(SESSIONS), 3):
@@ -318,8 +350,8 @@ roadmap = [
     (4,  "Persistence & Threading",          "SqliteSaver checkpointer, thread_id, multi-turn memory",   "complete"),
     (5,  "Memory Compression",               "system_summary field, summarisation node, long-context",    "complete"),
     (6,  "The Shield (Safety)",              "PII detection, injection classifier, is_safe gate",         "complete"),
-    (7,  "Structured Outputs",               "Pydantic schemas, response_format, typed tool returns",     "locked"),
-    (8,  "The Supervisor",                   "Multi-agent orchestration, supervisor-worker pattern",      "locked"),
+    (7,  "Multi-Agent Topologies",           "Compiled subgraphs, SharedState, master graph routing",     "complete"),
+    (8,  "The Supervisor",                   "Structured routing, hub-and-spoke, delegation limits",       "complete"),
     (9,  "The Swarm (Parallel Agents)",      "Parallel fraud agents, Send() API, result aggregation",     "locked"),
     (10, "Write Access",                     "GitHub issue creation, human-in-the-loop approval",         "locked"),
     (11, "The Gatekeeper (HITL)",            "LangGraph interrupt(), approval/rejection flow, UI modal",  "locked"),
@@ -331,7 +363,7 @@ for i, (num, title, concepts, status) in enumerate(roadmap):
     target_col = col_r1 if i < 6 else col_r2
     with target_col:
         if status == "complete":
-            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149"]
+            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7"]
             c = colors[num - 1]
             row_class = "roadmap-done"
             icon = f'<span style="color:{c};font-weight:800;">S{num:02d}</span>'
@@ -370,8 +402,9 @@ arc_data = [
         "Session 6 — PII + injection safety",
     ]),
     ("Sessions 7–12", "#3fb950", "Enterprise Scale", [
-        "Session 7 — Structured, typed outputs",
-        "Session 8–9 — Multi-agent orchestration",
+        "Session 7 — Multi-agent topologies",
+        "Session 8 — Supervisor orchestration",
+        "Session 9 — Parallel swarms",
         "Session 10–12 — HITL + observability",
     ]),
 ]
