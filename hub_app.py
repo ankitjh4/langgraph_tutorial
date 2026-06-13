@@ -149,7 +149,7 @@ st.markdown(
 )
 st.markdown(
     '<p style="color:#58a6ff;font-size:13px;margin-bottom:32px;">'
-    '✅ Sessions 1–8 complete and running below'
+    '✅ Sessions 1–10 complete and running below'
     '</p>',
     unsafe_allow_html=True,
 )
@@ -160,8 +160,8 @@ st.markdown(
 
 prog_html = '<div style="display:flex;gap:4px;margin-bottom:32px;">'
 for i in range(1, 13):
-    if i <= 8:
-        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7"][i-1]
+    if i <= 10:
+        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7","#3fb950","#e3b341"][i-1]
         prog_html += f'<div style="flex:1;height:6px;background:{color};border-radius:3px;" title="Session {i}"></div>'
     else:
         prog_html += f'<div style="flex:1;height:6px;background:#21262d;border-radius:3px;" title="Session {i}"></div>'
@@ -300,6 +300,38 @@ SESSIONS = [
             "MAX_DELEGATIONS and FINISH condition exercises",
         ],
     },
+    {
+        "num": "Session 9 of 12",
+        "title": "Shared Scratchpads & Consensus",
+        "subtitle": "Run independent specialists in parallel with Send API fan-out, preserve findings in an append-only scratchpad, and synthesize one final answer.",
+        "page": "pages/09_Session_9_Shared_Scratchpads.py",
+        "color": "#3fb950",
+        "status": "complete",
+        "concepts": ["Send", "fan-out", "fan-in", "operator.add", "internal_notes", "Superstep", "Synthesizer", "consensus"],
+        "built": [
+            "Sequential vs parallel latency lab",
+            "Silent-overwrite and reducer demonstration",
+            "Dispatcher Send API simulator",
+            "Global Scratchpad and consensus synthesis walkthrough",
+            "Session 9 repo code and production gotchas",
+        ],
+    },
+    {
+        "num": "Session 10 of 12",
+        "title": "System API Integration: Write Access",
+        "subtitle": "Give the agent its first safe write tool: GitHub issue creation with idempotency keys, state guards, structured metadata, and graceful degradation.",
+        "page": "pages/10_Session_10_Write_Access.py",
+        "color": "#e3b341",
+        "status": "complete",
+        "concepts": ["write access", "idempotency", "Zero-Trust auth", "github_draft", "github_tool_node", "PyGithub", "metadata", "graceful degradation"],
+        "built": [
+            "Read vs write asymmetry and risk taxonomy",
+            "Stuttering-agent idempotency simulator",
+            "Zero-Trust tool authentication walkthrough",
+            "GitHub issue write path with state guard",
+            "Failure taxonomy and production-safe wrapper exercise",
+        ],
+    },
 ]
 
 for row_start in range(0, len(SESSIONS), 3):
@@ -352,8 +384,8 @@ roadmap = [
     (6,  "The Shield (Safety)",              "PII detection, injection classifier, is_safe gate",         "complete"),
     (7,  "Multi-Agent Topologies",           "Compiled subgraphs, SharedState, master graph routing",     "complete"),
     (8,  "The Supervisor",                   "Structured routing, hub-and-spoke, delegation limits",       "complete"),
-    (9,  "The Swarm (Parallel Agents)",      "Parallel fraud agents, Send() API, result aggregation",     "locked"),
-    (10, "Write Access",                     "GitHub issue creation, human-in-the-loop approval",         "locked"),
+    (9,  "Shared Scratchpads",               "Send() API fan-out, operator.add scratchpad, synthesis",     "complete"),
+    (10, "Write Access",                     "GitHub issue creation, idempotency, state guards",          "complete"),
     (11, "The Gatekeeper (HITL)",            "LangGraph interrupt(), approval/rejection flow, UI modal",  "locked"),
     (12, "The Auditor (Observability)",      "Full audit timeline, time-travel replay, state diffs",      "locked"),
 ]
@@ -363,7 +395,7 @@ for i, (num, title, concepts, status) in enumerate(roadmap):
     target_col = col_r1 if i < 6 else col_r2
     with target_col:
         if status == "complete":
-            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7"]
+            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7", "#3fb950", "#e3b341"]
             c = colors[num - 1]
             row_class = "roadmap-done"
             icon = f'<span style="color:{c};font-weight:800;">S{num:02d}</span>'
@@ -404,8 +436,9 @@ arc_data = [
     ("Sessions 7–12", "#3fb950", "Enterprise Scale", [
         "Session 7 — Multi-agent topologies",
         "Session 8 — Supervisor orchestration",
-        "Session 9 — Parallel swarms",
-        "Session 10–12 — HITL + observability",
+        "Session 9 — Shared scratchpads + consensus",
+        "Session 10 — Safe write access",
+        "Session 11–12 — HITL + observability",
     ]),
 ]
 
