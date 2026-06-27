@@ -149,7 +149,7 @@ st.markdown(
 )
 st.markdown(
     '<p style="color:#58a6ff;font-size:13px;margin-bottom:32px;">'
-    '✅ Sessions 1–11 complete and running below'
+    '✅ Sessions 1–12 complete and running below'
     '</p>',
     unsafe_allow_html=True,
 )
@@ -160,8 +160,8 @@ st.markdown(
 
 prog_html = '<div style="display:flex;gap:4px;margin-bottom:32px;">'
 for i in range(1, 13):
-    if i <= 11:
-        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7","#3fb950","#e3b341","#58a6ff"][i-1]
+    if i <= 12:
+        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7","#3fb950","#e3b341","#58a6ff","#a371f7"][i-1]
         prog_html += f'<div style="flex:1;height:6px;background:{color};border-radius:3px;" title="Session {i}"></div>'
     else:
         prog_html += f'<div style="flex:1;height:6px;background:#21262d;border-radius:3px;" title="Session {i}"></div>'
@@ -348,6 +348,22 @@ SESSIONS = [
             "Chronicle five-agent concurrent inference code tour",
         ],
     },
+    {
+        "num": "Session 12 of 12",
+        "title": "Model Quantization Formats",
+        "subtitle": "Compress production inference safely with FP16-to-INT4 math, AWQ/GPTQ/GGUF trade-offs, calibration datasets, and tiered Chronicle deployment.",
+        "page": "pages/12_Session_12_Model_Quantization.py",
+        "color": "#a371f7",
+        "status": "complete",
+        "concepts": ["INT4", "FP16", "AWQ", "GPTQ", "GGUF", "calibration", "survivability matrix", "tiered GPU cost"],
+        "built": [
+            "VRAM and GPU tier calculator",
+            "Compression math and bandwidth speedup walkthrough",
+            "AWQ vs GPTQ vs GGUF deployment guide",
+            "Task survivability and calibration labs",
+            "Chronicle tiered VRAM and cost model walkthrough",
+        ],
+    },
 ]
 
 for row_start in range(0, len(SESSIONS), 3):
@@ -403,7 +419,7 @@ roadmap = [
     (9,  "Shared Scratchpads",               "Send() API fan-out, operator.add scratchpad, synthesis",     "complete"),
     (10, "Write Access",                     "GitHub issue creation, idempotency, state guards",          "complete"),
     (11, "High-Throughput Inference",        "KV cache, PagedAttention, batching, TTFT/TPOT",             "complete"),
-    (12, "The Auditor (Observability)",      "Full audit timeline, time-travel replay, state diffs",      "locked"),
+    (12, "Model Quantization",              "INT4/AWQ, calibration, survivability, cost tiers",           "complete"),
 ]
 
 col_r1, col_r2 = st.columns(2, gap="large")
@@ -411,7 +427,7 @@ for i, (num, title, concepts, status) in enumerate(roadmap):
     target_col = col_r1 if i < 6 else col_r2
     with target_col:
         if status == "complete":
-            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7", "#3fb950", "#e3b341", "#58a6ff"]
+            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7", "#3fb950", "#e3b341", "#58a6ff", "#a371f7"]
             c = colors[num - 1]
             row_class = "roadmap-done"
             icon = f'<span style="color:{c};font-weight:800;">S{num:02d}</span>'
@@ -455,7 +471,7 @@ arc_data = [
         "Session 9 — Shared scratchpads + consensus",
         "Session 10 — Safe write access",
         "Session 11 — High-throughput inference",
-        "Session 12 — HITL + observability",
+        "Session 12 — Model quantization formats",
     ]),
 ]
 
