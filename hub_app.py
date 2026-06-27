@@ -149,7 +149,7 @@ st.markdown(
 )
 st.markdown(
     '<p style="color:#58a6ff;font-size:13px;margin-bottom:32px;">'
-    '✅ Sessions 1–10 complete and running below'
+    '✅ Sessions 1–11 complete and running below'
     '</p>',
     unsafe_allow_html=True,
 )
@@ -160,8 +160,8 @@ st.markdown(
 
 prog_html = '<div style="display:flex;gap:4px;margin-bottom:32px;">'
 for i in range(1, 13):
-    if i <= 10:
-        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7","#3fb950","#e3b341"][i-1]
+    if i <= 11:
+        color = ["#e3b341","#58a6ff","#3fb950","#22d3a0","#a371f7","#f85149","#58a6ff","#a371f7","#3fb950","#e3b341","#58a6ff"][i-1]
         prog_html += f'<div style="flex:1;height:6px;background:{color};border-radius:3px;" title="Session {i}"></div>'
     else:
         prog_html += f'<div style="flex:1;height:6px;background:#21262d;border-radius:3px;" title="Session {i}"></div>'
@@ -332,6 +332,22 @@ SESSIONS = [
             "Failure taxonomy and production-safe wrapper exercise",
         ],
     },
+    {
+        "num": "Session 11 of 12",
+        "title": "High-Throughput Inference",
+        "subtitle": "Move below the agent graph into the serving layer: KV cache, PagedAttention, continuous batching, TTFT/TPOT, and async Gemini load testing.",
+        "page": "pages/11_Session_11_High_Throughput_Inference.py",
+        "color": "#58a6ff",
+        "status": "complete",
+        "concepts": ["KV cache", "PagedAttention", "continuous batching", "TTFT", "TPOT", "aiohttp", "asyncio.gather", "VRAM"],
+        "built": [
+            "Naive serving and thundering herd simulators",
+            "KV cache and fragmentation calculators",
+            "PagedAttention capacity lab",
+            "Continuous batching and SLA metrics walkthrough",
+            "Chronicle five-agent concurrent inference code tour",
+        ],
+    },
 ]
 
 for row_start in range(0, len(SESSIONS), 3):
@@ -386,7 +402,7 @@ roadmap = [
     (8,  "The Supervisor",                   "Structured routing, hub-and-spoke, delegation limits",       "complete"),
     (9,  "Shared Scratchpads",               "Send() API fan-out, operator.add scratchpad, synthesis",     "complete"),
     (10, "Write Access",                     "GitHub issue creation, idempotency, state guards",          "complete"),
-    (11, "The Gatekeeper (HITL)",            "LangGraph interrupt(), approval/rejection flow, UI modal",  "locked"),
+    (11, "High-Throughput Inference",        "KV cache, PagedAttention, batching, TTFT/TPOT",             "complete"),
     (12, "The Auditor (Observability)",      "Full audit timeline, time-travel replay, state diffs",      "locked"),
 ]
 
@@ -395,7 +411,7 @@ for i, (num, title, concepts, status) in enumerate(roadmap):
     target_col = col_r1 if i < 6 else col_r2
     with target_col:
         if status == "complete":
-            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7", "#3fb950", "#e3b341"]
+            colors = ["#e3b341", "#58a6ff", "#3fb950", "#22d3a0", "#a371f7", "#f85149", "#58a6ff", "#a371f7", "#3fb950", "#e3b341", "#58a6ff"]
             c = colors[num - 1]
             row_class = "roadmap-done"
             icon = f'<span style="color:{c};font-weight:800;">S{num:02d}</span>'
@@ -438,7 +454,8 @@ arc_data = [
         "Session 8 — Supervisor orchestration",
         "Session 9 — Shared scratchpads + consensus",
         "Session 10 — Safe write access",
-        "Session 11–12 — HITL + observability",
+        "Session 11 — High-throughput inference",
+        "Session 12 — HITL + observability",
     ]),
 ]
 
